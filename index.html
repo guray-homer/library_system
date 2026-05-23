@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <span>Libraryly</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Books</a>
+        <a href="#">Manage</a>
+        <a href="#">Settings</a>
+      </nav>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div class="profile-info">
+        <span class="profile-name">Juan Phies</span>
+        <span class="profile-email">laufey@admin.edu.ph</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="top-section">
+      <div>
+        <h1>Library Management</h1>
+        <p>Monitor your library collection, catalog records, and availability metrics.</p>
+      </div>
+      <button id="openModalBtn" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add New Book
+      </button>
+    </section>
+
+    <section class="stats">
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div>
+          <h3 id="totalBooks">0</h3>
+          <p>Total Books</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon status-available-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+          <h3 id="availableBooks">0</h3>
+          <p>Available</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon status-borrowed-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div>
+          <h3 id="borrowedBooks">0</h3>
+          <p>Borrowed</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search by title, author, category, or ISBN..." />
+      </div>
+    </section>
+
+    <section class="table-section" id="tableSection">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Book Details</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Published</th>
+              <th>ISBN</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <i class="fa-solid fa-folder-open"></i>
+        <p>No books found matching your collection framework.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Book</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="bookForm" class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Book Title</label>
+            <input type="text" id="title" required placeholder="e.g., Atomic Habits" />
+          </div>
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" required placeholder="e.g., James Clear" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" required placeholder="e.g., Self Help" />
+          </div>
+          <div class="form-group date-wrapper">
+            <label for="publishedDate">Publication Date</label>
+            <input type="date" id="publishedDate" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="isbn">ISBN Record</label>
+            <div class="isbn-wrapper">
+              <input type="text" id="isbn" readonly placeholder="Click to generate dynamic field..." />
+              <div class="isbn-loader" id="isbnLoader"></div>
+            </div>
+          </div>
+          <div class="form-group select-wrapper">
+            <label for="status">Availability Status</label>
+            <select id="status">
+              <option value="Available">Available</option>
+              <option value="Borrowed">Borrowed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group select-wrapper">
+            <label for="language">Language</label>
+            <select id="language" required>
+              <option value="" disabled selected hidden>Select language...</option>
+              <option value="English">English</option>
+              <option value="Spanish">Spanish (Español)</option>
+              <option value="French">French (Français)</option>
+              <option value="German">German (Deutsch)</option>
+              <option value="Chinese">Chinese (中文)</option>
+              <option value="Japanese">Japanese (日本語)</option>
+              <option value="Arabic">Arabic (العربية)</option>
+              <option value="Portuguese">Portuguese (Português)</option>
+              <option value="Russian">Russian (Русский)</option>
+              <option value="Hindi">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pages">Page Count</label>
+            <input type="number" id="pages" required placeholder="e.g., 320" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="coverFile">Book Cover Image</label>
+          <div class="file-drop-zone">
+            <input type="file" id="coverFile" accept="image/*" title="Upload book cover image" aria-label="Upload book cover image" />
+            <div class="drop-zone-prompt">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Click to upload local cover asset</span>
+            </div>
+            <img id="coverPreview" class="cover-preview-img" alt="Preview" />
+          </div>
+          <input type="hidden" id="cover" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Short Synopsis</label>
+          <textarea id="description" rows="3" placeholder="Enter an informative, brief description..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="submit-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Library Management System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
